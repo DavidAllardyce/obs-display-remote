@@ -101,6 +101,25 @@
                 </button>
             </div>
 
+            <!-- Preview Controls Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
+                <label class="inline-flex items-center gap-2 cursor-pointer text-gray-300 font-medium">
+                    <input type="checkbox" id="previewEnabledToggle" class="h-4 w-4 rounded border-gray-600 text-blue-500 focus:ring-blue-500 bg-gray-700">
+                    <span>Screen Previews</span>
+                </label>
+                <div class="flex items-center gap-2">
+                    <select id="previewIntervalSelect" class="bg-gray-800 text-gray-200 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-blue-500">
+                        <option value="15">Refresh every 15s</option>
+                        <option value="30">Refresh every 30s</option>
+                        <option value="60">Refresh every 60s</option>
+                        <option value="0">On switch / Manual</option>
+                    </select>
+                    <button id="refreshPreviewsBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 font-semibold transition-colors">
+                        Refresh Now
+                    </button>
+                </div>
+            </div>
+
             <!-- Dual-Screen Status Strip -->
             <div id="screenStatusGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
@@ -126,6 +145,11 @@
                             </button>
                         </div>
                     </div>
+                    <div id="bohPreviewWrap" class="relative w-full aspect-video rounded-lg overflow-hidden bg-gray-950 border border-emerald-900/50 flex items-center justify-center">
+                        <img id="bohPreviewImg" alt="Back of House preview" class="hidden w-full h-full object-contain">
+                        <span id="bohPreviewPlaceholder" class="text-xs text-gray-500 px-3 text-center">Loading preview…</span>
+                        <span id="bohPreviewTime" class="hidden absolute bottom-1.5 right-1.5 text-[10px] font-mono bg-black/70 text-gray-200 px-1.5 py-0.5 rounded"></span>
+                    </div>
                     <div class="bg-gray-900/70 rounded-lg px-3 py-2 border border-gray-700/70">
                         <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Currently Showing</span>
                         <span id="bohCurrentScene" class="text-sm font-bold text-emerald-300 break-words">—</span>
@@ -148,6 +172,11 @@
                         <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-red-500/20 text-red-300 border border-red-500/40 shrink-0">
                             Controlled Below
                         </span>
+                    </div>
+                    <div id="audiencePreviewWrap" class="relative w-full aspect-video rounded-lg overflow-hidden bg-gray-950 border border-red-900/50 flex items-center justify-center">
+                        <img id="audiencePreviewImg" alt="Audience preview" class="hidden w-full h-full object-contain">
+                        <span id="audiencePreviewPlaceholder" class="text-xs text-gray-500 px-3 text-center">Loading preview…</span>
+                        <span id="audiencePreviewTime" class="hidden absolute bottom-1.5 right-1.5 text-[10px] font-mono bg-black/70 text-gray-200 px-1.5 py-0.5 rounded"></span>
                     </div>
                     <div class="bg-gray-900/70 rounded-lg px-3 py-2 border border-red-900/40">
                         <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Currently Showing</span>
@@ -375,6 +404,15 @@
         let expectedBohScene = defaultBohScene || '';
         let lastAutoRestoreAt = 0;
 
+        let previewEnabled = localStorage.getItem('previewEnabled') !== 'false';
+        const savedPreviewInterval = parseInt(localStorage.getItem('previewIntervalSeconds'), 10);
+        let previewIntervalSeconds = [0, 15, 30, 60].includes(savedPreviewInterval) ? savedPreviewInterval : 15;
+        let previewTimerId = null;
+        let previewDebounceId = null;
+        let isFetchingPreviews = false;
+        let lastBohImgScene = '';
+        let lastAudImgScene = '';
+
         // DOM Elements
         const connectionPanel = document.getElementById('connectionPanel');
         const controlsPanel = document.getElementById('controlsPanel');
@@ -391,6 +429,10 @@
         const toggleSetupChevron = document.getElementById('toggleSetupChevron');
         const displaySetupPanel = document.getElementById('displaySetupPanel');
         const projectorMsg = document.getElementById('projectorMsg');
+
+        const previewEnabledToggle = document.getElementById('previewEnabledToggle');
+        const previewIntervalSelect = document.getElementById('previewIntervalSelect');
+        const refreshPreviewsBtn = document.getElementById('refreshPreviewsBtn');
 
         const studioModeBanner = document.getElementById('studioModeBanner');
         const enableStudioModeBtn = document.getElementById('enableStudioModeBtn');
@@ -409,6 +451,14 @@
         const audienceCurrentScene = document.getElementById('audienceCurrentScene');
         const resetBohBtn = document.getElementById('resetBohBtn');
         const openBohPickerBtn = document.getElementById('openBohPickerBtn');
+        const bohPreviewWrap = document.getElementById('bohPreviewWrap');
+        const bohPreviewImg = document.getElementById('bohPreviewImg');
+        const bohPreviewPlaceholder = document.getElementById('bohPreviewPlaceholder');
+        const bohPreviewTime = document.getElementById('bohPreviewTime');
+        const audiencePreviewWrap = document.getElementById('audiencePreviewWrap');
+        const audiencePreviewImg = document.getElementById('audiencePreviewImg');
+        const audiencePreviewPlaceholder = document.getElementById('audiencePreviewPlaceholder');
+        const audiencePreviewTime = document.getElementById('audiencePreviewTime');
 
         const audienceGridHeading = document.getElementById('audienceGridHeading');
         const audienceGridTitleText = document.getElementById('audienceGridTitleText');
@@ -897,6 +947,150 @@
             }
         }
 
+        function updatePreviewVisibility() {
+            if (previewEnabled) {
+                bohPreviewWrap.classList.remove('hidden');
+                audiencePreviewWrap.classList.remove('hidden');
+            } else {
+                bohPreviewWrap.classList.add('hidden');
+                audiencePreviewWrap.classList.add('hidden');
+            }
+            previewIntervalSelect.disabled = !previewEnabled;
+            refreshPreviewsBtn.disabled = !previewEnabled;
+            previewIntervalSelect.classList.toggle('opacity-50', !previewEnabled);
+            refreshPreviewsBtn.classList.toggle('opacity-50', !previewEnabled);
+        }
+
+        function resolveSceneForDisplay(mixType) {
+            if (mixType === 'OBS_WEBSOCKET_VIDEO_MIX_TYPE_MULTIVIEW') {
+                return { sceneName: '', reason: 'Multiview preview not supported by OBS API' };
+            }
+            if (mixType === 'OBS_WEBSOCKET_VIDEO_MIX_TYPE_PREVIEW') {
+                if (!isStudioModeEnabled) {
+                    return { sceneName: '', reason: 'Enable Dual-Screen Mode for preview' };
+                }
+                return {
+                    sceneName: currentPreviewScene,
+                    reason: currentPreviewScene ? '' : 'No scene selected'
+                };
+            }
+            return {
+                sceneName: currentProgramScene,
+                reason: currentProgramScene ? '' : 'No scene selected'
+            };
+        }
+
+        function setCardPreview(imgEl, placeholderEl, timeEl, imageData, placeholderText, timeLabel) {
+            if (imageData) {
+                imgEl.src = imageData;
+                imgEl.classList.remove('hidden');
+                placeholderEl.classList.add('hidden');
+                timeEl.textContent = timeLabel || '';
+                timeEl.classList.toggle('hidden', !timeLabel);
+            } else {
+                imgEl.classList.add('hidden');
+                imgEl.removeAttribute('src');
+                timeEl.classList.add('hidden');
+                placeholderEl.textContent = placeholderText || 'Preview unavailable';
+                placeholderEl.classList.remove('hidden');
+            }
+        }
+
+        function resetAllPreviews() {
+            lastBohImgScene = '';
+            lastAudImgScene = '';
+            setCardPreview(bohPreviewImg, bohPreviewPlaceholder, bohPreviewTime, '', 'Waiting for connection…', '');
+            setCardPreview(audiencePreviewImg, audiencePreviewPlaceholder, audiencePreviewTime, '', 'Waiting for connection…', '');
+        }
+
+        async function refreshPreviews() {
+            if (!isConnected || !previewEnabled || document.hidden || isFetchingPreviews) return;
+            isFetchingPreviews = true;
+
+            try {
+                const bohTarget = resolveSceneForDisplay(bohMixTypeSelect.value);
+                const audTarget = resolveSceneForDisplay(audienceMixTypeSelect.value);
+
+                const uniqueScenes = [...new Set([bohTarget.sceneName, audTarget.sceneName].filter(Boolean))];
+                const screenshots = {};
+                const failedScenes = new Set();
+
+                await Promise.all(uniqueScenes.map(async (sceneName) => {
+                    try {
+                        const res = await obs.call('GetSourceScreenshot', {
+                            sourceName: sceneName,
+                            imageFormat: 'jpeg',
+                            imageWidth: 480,
+                            imageCompressionQuality: 65
+                        });
+                        if (res && res.imageData) {
+                            screenshots[sceneName] = res.imageData;
+                        } else {
+                            failedScenes.add(sceneName);
+                        }
+                    } catch (err) {
+                        console.warn(`GetSourceScreenshot failed for "${sceneName}"`, err);
+                        failedScenes.add(sceneName);
+                    }
+                }));
+
+                const timeLabel = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+
+                if (!bohTarget.sceneName) {
+                    lastBohImgScene = '';
+                    setCardPreview(bohPreviewImg, bohPreviewPlaceholder, bohPreviewTime, '', bohTarget.reason, '');
+                } else if (screenshots[bohTarget.sceneName]) {
+                    lastBohImgScene = bohTarget.sceneName;
+                    setCardPreview(bohPreviewImg, bohPreviewPlaceholder, bohPreviewTime, screenshots[bohTarget.sceneName], '', timeLabel);
+                } else if (failedScenes.has(bohTarget.sceneName) && (lastBohImgScene !== bohTarget.sceneName || !bohPreviewImg.getAttribute('src'))) {
+                    lastBohImgScene = '';
+                    setCardPreview(bohPreviewImg, bohPreviewPlaceholder, bohPreviewTime, '', 'Preview unavailable', '');
+                }
+
+                if (!audTarget.sceneName) {
+                    lastAudImgScene = '';
+                    setCardPreview(audiencePreviewImg, audiencePreviewPlaceholder, audiencePreviewTime, '', audTarget.reason, '');
+                } else if (screenshots[audTarget.sceneName]) {
+                    lastAudImgScene = audTarget.sceneName;
+                    setCardPreview(audiencePreviewImg, audiencePreviewPlaceholder, audiencePreviewTime, screenshots[audTarget.sceneName], '', timeLabel);
+                } else if (failedScenes.has(audTarget.sceneName) && (lastAudImgScene !== audTarget.sceneName || !audiencePreviewImg.getAttribute('src'))) {
+                    lastAudImgScene = '';
+                    setCardPreview(audiencePreviewImg, audiencePreviewPlaceholder, audiencePreviewTime, '', 'Preview unavailable', '');
+                }
+            } finally {
+                isFetchingPreviews = false;
+            }
+        }
+
+        function stopPreviewPolling() {
+            if (previewTimerId !== null) {
+                clearInterval(previewTimerId);
+                previewTimerId = null;
+            }
+            if (previewDebounceId !== null) {
+                clearTimeout(previewDebounceId);
+                previewDebounceId = null;
+            }
+        }
+
+        function startPreviewPolling() {
+            stopPreviewPolling();
+            if (isConnected && previewEnabled && !document.hidden && previewIntervalSeconds > 0) {
+                previewTimerId = setInterval(refreshPreviews, previewIntervalSeconds * 1000);
+            }
+        }
+
+        function schedulePreviewRefresh(delayMs = 300) {
+            if (!isConnected || !previewEnabled || document.hidden) return;
+            if (previewDebounceId !== null) {
+                clearTimeout(previewDebounceId);
+            }
+            previewDebounceId = setTimeout(() => {
+                previewDebounceId = null;
+                refreshPreviews();
+            }, delayMs);
+        }
+
         function setStatus(status) {
             statusBadge.className = 'px-3 py-1 rounded-full text-sm font-semibold border transition-colors';
             if (status === 'connected') {
@@ -912,6 +1106,8 @@
                 statusBadge.classList.add('bg-yellow-500/20', 'text-yellow-400', 'border-yellow-500/50');
             } else {
                 isConnected = false;
+                stopPreviewPolling();
+                resetAllPreviews();
                 statusBadge.textContent = 'Disconnected';
                 statusBadge.classList.add('bg-red-500/20', 'text-red-400', 'border-red-500/50');
                 connectionPanel.classList.remove('hidden');
@@ -989,6 +1185,8 @@
                 updateStudioModeUI();
                 renderStatusCards();
                 renderScenes();
+                schedulePreviewRefresh(250);
+                startPreviewPolling();
             } catch (err) {
                 console.error('Failed to load initial scene state', err);
             }
@@ -1147,6 +1345,9 @@
             if (savedBohLabel !== null) bohLabelInput.value = savedBohLabel;
 
             bohLockToggle.checked = bohAutoRestore;
+            previewEnabledToggle.checked = previewEnabled;
+            previewIntervalSelect.value = String(previewIntervalSeconds);
+            updatePreviewVisibility();
 
             const hasConfiguredMonitors = localStorage.getItem('audienceMonitor') !== null && localStorage.getItem('bohMonitor') !== null;
             setSetupOpen(!hasConfiguredMonitors);
@@ -1156,6 +1357,39 @@
 
             if (savedAddress && savedAddress !== '192.168.1.X:4455') {
                 initiateConnection();
+            }
+        });
+
+        // Preview Control Listeners
+        previewEnabledToggle.addEventListener('change', () => {
+            previewEnabled = previewEnabledToggle.checked;
+            localStorage.setItem('previewEnabled', String(previewEnabled));
+            updatePreviewVisibility();
+            if (previewEnabled) {
+                refreshPreviews();
+                startPreviewPolling();
+            } else {
+                stopPreviewPolling();
+            }
+        });
+
+        previewIntervalSelect.addEventListener('change', () => {
+            const parsed = parseInt(previewIntervalSelect.value, 10);
+            previewIntervalSeconds = [0, 15, 30, 60].includes(parsed) ? parsed : 15;
+            localStorage.setItem('previewIntervalSeconds', String(previewIntervalSeconds));
+            startPreviewPolling();
+        });
+
+        refreshPreviewsBtn.addEventListener('click', () => {
+            refreshPreviews();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopPreviewPolling();
+            } else if (isConnected && previewEnabled) {
+                refreshPreviews();
+                startPreviewPolling();
             }
         });
 
@@ -1212,9 +1446,11 @@
         });
         audienceMixTypeSelect.addEventListener('change', () => {
             localStorage.setItem('audienceMixType', audienceMixTypeSelect.value);
+            schedulePreviewRefresh(150);
         });
         bohMixTypeSelect.addEventListener('change', () => {
             localStorage.setItem('bohMixType', bohMixTypeSelect.value);
+            schedulePreviewRefresh(150);
         });
         audienceLabelInput.addEventListener('input', () => {
             localStorage.setItem('audienceLabel', audienceLabelInput.value);
@@ -1378,6 +1614,7 @@
                 }
                 updateStudioModeUI();
                 renderScenes();
+                schedulePreviewRefresh(300);
             }
         });
 
@@ -1386,6 +1623,7 @@
                 currentProgramScene = data.sceneName || data.currentProgramSceneName;
                 renderStatusCards();
                 renderScenes();
+                schedulePreviewRefresh(300);
             } else if (isConnected) {
                 loadInitialState();
             }
@@ -1397,6 +1635,7 @@
                 currentPreviewScene = newScene;
                 renderStatusCards();
                 renderScenes();
+                schedulePreviewRefresh(300);
 
                 if (
                     bohAutoRestore &&
