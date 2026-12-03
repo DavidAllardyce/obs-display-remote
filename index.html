@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Church OBS Remote & Dual Display Launcher</title>
-    
+    <title>Church OBS Remote &amp; Dual Display Controller</title>
+
     <!-- PWA / Home Screen App Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="OBS Remote">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#1f2937">
-    
+
     <!-- App Icons (Generated as inline SVGs) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='14' x='2' y='3' rx='2'/%3E%3Cpath d='M8 21h8m-4-4v4m-2-11 5 3-5 3z'/%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231f2937' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='24' height='24' x='0' y='0' fill='%231f2937' stroke='none'/%3E%3Crect width='20' height='14' x='2' y='3' rx='2'/%3E%3Cpath d='M8 21h8m-4-4v4m-2-11 5 3-5 3z'/%3E%3C/svg%3E">
@@ -23,12 +23,6 @@
     <style>
         /* Prevents double-tap zooming on mobile for faster tapping */
         button { touch-action: manipulation; }
-        .pulse-red { animation: pulse-red 2s infinite; }
-        @keyframes pulse-red {
-            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-        }
     </style>
 </head>
 <body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col font-sans select-none">
@@ -36,7 +30,7 @@
     <!-- Header -->
     <header class="bg-gray-800 p-4 shadow-md flex justify-between items-center z-10 border-b border-gray-700">
         <h1 class="text-xl font-bold flex items-center gap-2 text-white">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor-play text-blue-400"><path d="m10 7 5 3-5 3Z"/><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><path d="m10 7 5 3-5 3Z"/><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg>
             Church OBS Remote
         </h1>
         <div id="statusBadge" class="px-3 py-1 rounded-full text-sm font-semibold bg-red-500/20 text-red-400 border border-red-500/50 transition-colors">
@@ -46,7 +40,7 @@
 
     <!-- Main Content -->
     <main class="flex-grow p-4 md:p-8 max-w-4xl mx-auto w-full">
-        
+
         <!-- Connection Panel -->
         <div id="connectionPanel" class="bg-gray-800 rounded-xl p-6 shadow-lg mb-8 border border-gray-700 transition-all">
             <h2 class="text-lg font-semibold mb-4 text-gray-200 flex items-center gap-2">
@@ -55,15 +49,15 @@
             </h2>
             <div class="space-y-4">
                 <div>
-                    <label class="block text-sm text-gray-300 mb-1">OBS IP Address & Port</label>
-                    <input type="text" id="obsAddress" value="192.168.1.X:4455" 
+                    <label for="obsAddress" class="block text-sm text-gray-300 mb-1">OBS IP Address &amp; Port</label>
+                    <input type="text" id="obsAddress" value="192.168.1.X:4455"
                         class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 font-mono"
                         placeholder="e.g. 192.168.1.50:4455">
                     <p class="text-xs text-gray-400 mt-1">Default WebSocket port is 4455 (OBS v5+)</p>
                 </div>
                 <div>
-                    <label class="block text-sm text-gray-300 mb-1">WebSocket Password</label>
-                    <input type="password" id="obsPassword" 
+                    <label for="obsPassword" class="block text-sm text-gray-300 mb-1">WebSocket Password</label>
+                    <input type="password" id="obsPassword"
                         class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 font-mono"
                         placeholder="Leave blank if no password set in OBS">
                 </div>
@@ -73,151 +67,260 @@
             </div>
             <p id="errorMsg" class="text-red-400 text-sm mt-4 hidden text-center bg-red-950/40 p-3 rounded border border-red-800/60"></p>
         </div>
-        
+
         <!-- Controls Panel (Hidden until connected) -->
-        <div id="controlsPanel" class="hidden space-y-8">
-            
-            <!-- Studio Mode Control Header & Transition Bar -->
-            <div class="bg-gray-800 rounded-xl p-5 border border-gray-700 shadow-md">
-                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div class="flex items-center gap-3">
-                        <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="studioModeToggle" class="sr-only peer">
-                            <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
-                        </label>
+        <div id="controlsPanel" class="hidden space-y-6">
+
+            <!-- Quick Action Bar -->
+            <div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="launchBothBtn" class="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg flex items-center justify-center gap-2.5 transition-all active:scale-[0.98] border border-purple-400/30">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                        Launch Displays
+                    </button>
+                    <button id="toggleSetupBtn" class="sm:w-auto bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold py-3.5 px-5 rounded-xl border border-gray-700 flex items-center justify-center gap-2 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-400"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <span id="toggleSetupLabel">Display Setup</span>
+                        <svg id="toggleSetupChevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-400 transition-transform"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                </div>
+                <p id="projectorMsg" class="text-sm text-center font-semibold mt-3 hidden p-2.5 rounded-lg border"></p>
+            </div>
+
+            <!-- Dual-Screen Warning Banner (Hidden when Studio Mode is enabled) -->
+            <div id="studioModeBanner" class="hidden bg-amber-950/50 border border-amber-500/40 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400 shrink-0 mt-0.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                    <div>
+                        <p class="text-sm font-bold text-amber-200">Dual-Screen Mode is currently off in OBS</p>
+                        <p class="text-xs text-amber-300/80">Independent Audience and Back of House displays use OBS Studio Mode under the hood so changing Audience won't change your cameras screen.</p>
+                    </div>
+                </div>
+                <button id="enableStudioModeBtn" class="w-full sm:w-auto shrink-0 bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-sm px-4 py-2 rounded-lg transition-colors">
+                    Enable Dual-Screen Mode
+                </button>
+            </div>
+
+            <!-- Dual-Screen Status Strip -->
+            <div id="screenStatusGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <!-- Back of House Status Card (Default Left) -->
+                <div id="bohStatusCard" class="order-1 bg-gray-800 rounded-xl p-4 border border-emerald-500/30 shadow-md flex flex-col justify-between gap-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                                <h2 id="bohStatusTitle" class="font-bold text-gray-100 truncate">Back of House</h2>
+                                <span id="bohLockPill" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                    Locked
+                                </span>
+                            </div>
+                            <p id="bohMonitorBadge" class="text-xs text-gray-400 mt-1">Monitor 0</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button id="resetBohBtn" class="hidden text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition-colors">
+                                Reset to Default
+                            </button>
+                            <button id="openBohPickerBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-gray-100 border border-gray-600 transition-colors">
+                                Change…
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-gray-900/70 rounded-lg px-3 py-2 border border-gray-700/70">
+                        <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Currently Showing</span>
+                        <span id="bohCurrentScene" class="text-sm font-bold text-emerald-300 break-words">—</span>
+                    </div>
+                </div>
+
+                <!-- Audience Status Card (Default Right) -->
+                <div id="audienceStatusCard" class="order-2 bg-gray-800 rounded-xl p-4 border-2 border-red-500/50 shadow-md flex flex-col justify-between gap-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                                </span>
+                                <h2 id="audienceStatusTitle" class="font-bold text-white truncate">Audience</h2>
+                            </div>
+                            <p id="audienceMonitorBadge" class="text-xs text-gray-400 mt-1">Monitor 1</p>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-red-500/20 text-red-300 border border-red-500/40 shrink-0">
+                            Controlled Below
+                        </span>
+                    </div>
+                    <div class="bg-gray-900/70 rounded-lg px-3 py-2 border border-red-900/40">
+                        <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Currently Showing</span>
+                        <span id="audienceCurrentScene" class="text-sm font-bold text-red-300 break-words">—</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Collapsible Display Setup Drawer -->
+            <div id="displaySetupPanel" class="hidden bg-gray-800/80 rounded-2xl p-5 border border-gray-700 shadow-xl space-y-6">
+
+                <!-- 2D Visual Monitor Layout Map -->
+                <div class="space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
-                            <span class="font-bold text-gray-200">Studio Mode</span>
-                            <p class="text-xs text-gray-400" id="studioModeHelp">Allows separate Preview (Back of House) & Program (Audience)</p>
+                            <h3 class="text-base font-bold text-gray-100 flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-purple-400"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                                Detected Monitors &amp; Arrangement
+                            </h3>
+                            <p class="text-xs text-gray-400">Layout reflects Windows/OS display arrangement reported by OBS.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="refreshMonitorsBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-gray-200 border border-gray-600 transition-colors">
+                                Refresh
+                            </button>
+                            <button id="swapMonitorsBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 border border-purple-500/40 transition-colors">
+                                Swap Monitors
+                            </button>
+                            <button id="swapCardSidesBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-gray-200 border border-gray-600 transition-colors">
+                                Swap Card Sides
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Cut / Transition Button (Visible when Studio Mode is active) -->
-                    <div id="transitionContainer" class="w-full sm:w-auto">
-                        <button id="transitionBtn" class="w-full sm:w-auto bg-gradient-to-r from-emerald-600 to-red-600 hover:from-emerald-500 hover:to-red-500 text-white font-extrabold px-6 py-3 rounded-lg shadow-lg flex items-center justify-center gap-2 border border-white/20 transition-all transform active:scale-95">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m13 17 5-5-5-5"/><path d="m6 17 5-5-5-5"/></svg>
-                            TRANSITION PREVIEW ➔ LIVE
-                        </button>
+                    <div id="monitorMapContainer" class="bg-gray-900/90 border border-gray-700 rounded-xl p-3 relative overflow-hidden min-h-[160px]">
+                        <!-- Monitor map injected dynamically -->
                     </div>
                 </div>
-            </div>
 
-            <!-- Scene Selection Section -->
-            <div>
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-xl font-bold text-gray-200 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 8 6 4-6 4Z"/></svg>
-                        Scene Selection
-                    </h2>
-                    <span id="activeSceneLabel" class="text-xs text-gray-400 font-medium">Select a scene</span>
-                </div>
-                
-                <div id="sceneContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Scene buttons injected dynamically -->
-                </div>
-            </div>
-            
-            <!-- Dual-Display Remote Launcher Controls -->
-            <div class="border-t border-gray-700 pt-6">
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-lg font-semibold text-gray-200 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-purple-400"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
-                        Dual Display & Projector Launcher
-                    </h2>
-                </div>
+                <!-- Two Configuration Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-                <!-- Launch All Displays Master Button -->
-                <div class="mb-6">
-                    <button id="launchBothBtn" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-xl flex items-center justify-center gap-3 transition-all transform active:scale-98 border border-purple-400/30">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                        🚀 LAUNCH BOTH DISPLAYS (Audience & Back of House)
-                    </button>
-                </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    
-                    <!-- Audience Display (Screen 1) -->
-                    <div class="bg-gray-800 rounded-xl p-5 border border-red-900/40 shadow-lg space-y-4">
+                    <!-- Back of House Configuration Card -->
+                    <div id="bohSetupCard" class="order-1 bg-gray-800 rounded-xl p-5 border border-emerald-900/50 shadow-lg space-y-4">
+                        <div class="flex items-center gap-2 border-b border-gray-700 pb-3">
+                            <span class="bg-emerald-500/20 text-emerald-400 p-1.5 rounded-lg border border-emerald-500/40">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </span>
+                            <div>
+                                <h4 class="font-bold text-gray-100">Back of House Setup</h4>
+                                <p class="text-xs text-gray-400">Control room cameras / preview screen</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="bohLabelInput" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Display Nickname</label>
+                            <input type="text" id="bohLabelInput" placeholder="e.g. Control Room Cameras" class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500 font-medium">
+                        </div>
+
+                        <div>
+                            <label for="bohMonitorSelect" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Target Monitor</label>
+                            <select id="bohMonitorSelect" class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-3 py-2.5 focus:outline-none focus:border-emerald-500 font-medium text-sm">
+                                <option value="-1">Windowed Projector (Window)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="bohMixTypeSelect" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Output Mix Type</label>
+                            <select id="bohMixTypeSelect" class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-3 py-2.5 focus:outline-none focus:border-emerald-500 font-medium text-sm">
+                                <option value="OBS_WEBSOCKET_VIDEO_MIX_TYPE_PREVIEW">Preview Output (Independent Channel)</option>
+                                <option value="OBS_WEBSOCKET_VIDEO_MIX_TYPE_MULTIVIEW">Multiview Grid</option>
+                                <option value="OBS_WEBSOCKET_VIDEO_MIX_TYPE_PROGRAM">Program (Mirror Audience)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="bohDefaultSceneSelect" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Default Scene (e.g. All Cameras)</label>
+                            <select id="bohDefaultSceneSelect" class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-3 py-2.5 focus:outline-none focus:border-emerald-500 font-medium text-sm">
+                                <option value="">Keep current scene</option>
+                            </select>
+                        </div>
+
+                        <label class="flex items-start gap-2.5 cursor-pointer bg-gray-900/50 p-3 rounded-lg border border-gray-700">
+                            <input type="checkbox" id="bohLockToggle" class="mt-0.5 h-4 w-4 rounded border-gray-600 text-emerald-500 focus:ring-emerald-500 bg-gray-700">
+                            <span class="text-xs text-gray-300 leading-relaxed">
+                                <strong class="text-gray-100 block">Auto-restore if OBS swaps Back of House</strong>
+                                Automatically switches Back of House back to its locked scene if someone triggers a transition in OBS.
+                            </span>
+                        </label>
+
+                        <button id="launchBohBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-lg transition-colors flex items-center justify-center gap-2 shadow">
+                            Launch Back of House
+                        </button>
+                    </div>
+
+                    <!-- Audience Configuration Card -->
+                    <div id="audienceSetupCard" class="order-2 bg-gray-800 rounded-xl p-5 border border-red-900/50 shadow-lg space-y-4">
                         <div class="flex items-center gap-2 border-b border-gray-700 pb-3">
                             <span class="bg-red-500/20 text-red-400 p-1.5 rounded-lg border border-red-500/40">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
                             </span>
                             <div>
-                                <h3 class="font-bold text-gray-100" id="audienceHeaderTitle">Audience Display</h3>
-                                <p class="text-xs text-gray-400">Live Program Output for congregation</p>
+                                <h4 class="font-bold text-gray-100">Audience Setup</h4>
+                                <p class="text-xs text-gray-400">Main screen facing the room</p>
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Display Label / Nickname</label>
-                            <input type="text" id="audienceLabelInput" placeholder="e.g. Main Sanctuary Projector" class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-red-500 font-medium">
+                            <label for="audienceLabelInput" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Display Nickname</label>
+                            <input type="text" id="audienceLabelInput" placeholder="e.g. Sanctuary Back Wall" class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-red-500 font-medium">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Target Monitor</label>
-                            <select id="audienceMonitorSelect" class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-3 py-2.5 focus:outline-none focus:border-red-500 font-medium">
-                                <option value="-1">Windowed Projector</option>
+                            <label for="audienceMonitorSelect" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Target Monitor</label>
+                            <select id="audienceMonitorSelect" class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-3 py-2.5 focus:outline-none focus:border-red-500 font-medium text-sm">
+                                <option value="-1">Windowed Projector (Window)</option>
                             </select>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Output Mix Type</label>
-                            <select id="audienceMixTypeSelect" class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-3 py-2.5 focus:outline-none focus:border-red-500 font-medium">
-                                <option value="OBS_WEBSOCKET_VIDEO_MIX_TYPE_PROGRAM">Program (Live Output)</option>
+                            <label for="audienceMixTypeSelect" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Output Mix Type</label>
+                            <select id="audienceMixTypeSelect" class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-3 py-2.5 focus:outline-none focus:border-red-500 font-medium text-sm">
+                                <option value="OBS_WEBSOCKET_VIDEO_MIX_TYPE_PROGRAM">Program (Main Audience Output)</option>
                                 <option value="OBS_WEBSOCKET_VIDEO_MIX_TYPE_PREVIEW">Preview Output</option>
                                 <option value="OBS_WEBSOCKET_VIDEO_MIX_TYPE_MULTIVIEW">Multiview Grid</option>
                             </select>
                         </div>
 
                         <button id="launchAudienceBtn" class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 px-4 rounded-lg transition-colors flex items-center justify-center gap-2 shadow">
-                            Launch Audience Fullscreen
-                        </button>
-                    </div>
-
-                    <!-- Back of House Display (Screen 2) -->
-                    <div class="bg-gray-800 rounded-xl p-5 border border-emerald-900/40 shadow-lg space-y-4">
-                        <div class="flex items-center gap-2 border-b border-gray-700 pb-3">
-                            <span class="bg-emerald-500/20 text-emerald-400 p-1.5 rounded-lg border border-emerald-500/40">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                            </span>
-                            <div>
-                                <h3 class="font-bold text-gray-100" id="bohHeaderTitle">Back of House Display</h3>
-                                <p class="text-xs text-gray-400">Camera preview / multiview for team</p>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Display Label / Nickname</label>
-                            <input type="text" id="bohLabelInput" placeholder="e.g. Stage Confidence Monitor" class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500 font-medium">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Target Monitor</label>
-                            <select id="bohMonitorSelect" class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-3 py-2.5 focus:outline-none focus:border-emerald-500 font-medium">
-                                <option value="-1">Windowed Projector</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Output Mix Type</label>
-                            <select id="bohMixTypeSelect" class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg px-3 py-2.5 focus:outline-none focus:border-emerald-500 font-medium">
-                                <option value="OBS_WEBSOCKET_VIDEO_MIX_TYPE_PREVIEW">Preview Output (Studio Mode)</option>
-                                <option value="OBS_WEBSOCKET_VIDEO_MIX_TYPE_MULTIVIEW">Multiview Grid</option>
-                                <option value="OBS_WEBSOCKET_VIDEO_MIX_TYPE_PROGRAM">Program (Duplicate Live)</option>
-                            </select>
-                        </div>
-
-                        <button id="launchBohBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-lg transition-colors flex items-center justify-center gap-2 shadow">
-                            Launch Back of House Fullscreen
+                            Launch Audience
                         </button>
                     </div>
 
                 </div>
 
-                <p id="projectorMsg" class="text-sm text-center font-semibold mt-4 hidden p-2.5 rounded"></p>
+                <!-- Engine Status Footer -->
+                <div class="pt-4 border-t border-gray-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <input type="checkbox" id="studioModeToggle" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                        </label>
+                        <div>
+                            <span class="text-sm font-bold text-gray-200">Dual Independent Outputs (OBS Studio Mode)</span>
+                            <p class="text-xs text-gray-400" id="studioModeHelp">Required so Audience and Back of House can display different scenes.</p>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
+            <!-- Main Area — Audience Scene Grid -->
+            <div>
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-1">
+                    <div>
+                        <h2 id="audienceGridHeading" class="text-xl font-bold text-white flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 8 6 4-6 4Z"/></svg>
+                            <span id="audienceGridTitleText">Audience Display</span>
+                        </h2>
+                        <p class="text-xs text-gray-400 mt-0.5">Tap a scene to show on the Audience display</p>
+                    </div>
+                    <span id="activeSceneLabel" class="text-xs text-gray-300 font-semibold"></span>
+                </div>
+
+                <div id="sceneContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Scene buttons injected dynamically -->
+                </div>
+            </div>
+
+            <!-- Disconnect -->
             <div class="mt-8 flex justify-center pt-2">
-                 <button id="disconnectBtn" class="text-gray-400 hover:text-white px-5 py-2.5 rounded-lg border border-gray-700 hover:bg-gray-800 transition-colors text-sm font-medium flex items-center gap-2">
+                <button id="disconnectBtn" class="text-gray-400 hover:text-white px-5 py-2.5 rounded-lg border border-gray-700 hover:bg-gray-800 transition-colors text-sm font-medium flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
                     Disconnect from OBS
                 </button>
@@ -226,17 +329,53 @@
 
     </main>
 
+    <!-- Back of House Scene Picker Modal -->
+    <div id="bohPickerModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="bohPickerTitle">
+        <div id="bohPickerDialog" class="bg-gray-800 border border-gray-700 rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-gray-700 flex items-center justify-between gap-3">
+                <div>
+                    <h3 id="bohPickerTitle" class="text-lg font-bold text-white">Change Back of House Display</h3>
+                    <p class="text-xs text-gray-400">Select a scene to show on Back of House without affecting Audience.</p>
+                </div>
+                <button id="closeBohPickerBtn" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-700 transition-colors" aria-label="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="p-4 overflow-y-auto space-y-3">
+                <button id="bohPickerResetBtn" class="hidden w-full bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold py-2.5 px-4 rounded-xl text-sm transition-colors text-left flex items-center justify-between">
+                    <span id="bohPickerResetLabel">Reset to Default</span>
+                    <span class="text-xs uppercase tracking-wider bg-emerald-500/20 px-2 py-0.5 rounded">Default</span>
+                </button>
+
+                <div id="bohPickerList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <!-- Scene options injected dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         const obs = new OBSWebSocket();
         let isConnected = false;
         let manualDisconnect = false;
-        
+
         let currentScenes = [];
-        let currentProgramScene = "";
-        let currentPreviewScene = "";
+        let currentProgramScene = '';
+        let currentPreviewScene = '';
         let isStudioModeEnabled = false;
-        
-        // UI Elements
+
+        let availableMonitors = [];
+        let monitorPositionLabels = {};
+
+        let defaultBohScene = localStorage.getItem('defaultBohScene') || '';
+        const savedAutoRestore = localStorage.getItem('bohAutoRestore');
+        let bohAutoRestore = savedAutoRestore === null ? true : savedAutoRestore === 'true';
+        let swapCardOrder = localStorage.getItem('swapCardOrder') === 'true';
+        let expectedBohScene = defaultBohScene || '';
+        let lastAutoRestoreAt = 0;
+
+        // DOM Elements
         const connectionPanel = document.getElementById('connectionPanel');
         const controlsPanel = document.getElementById('controlsPanel');
         const connectBtn = document.getElementById('connectBtn');
@@ -245,88 +384,519 @@
         const obsPasswordInput = document.getElementById('obsPassword');
         const errorMsg = document.getElementById('errorMsg');
         const statusBadge = document.getElementById('statusBadge');
-        const sceneContainer = document.getElementById('sceneContainer');
-        const activeSceneLabel = document.getElementById('activeSceneLabel');
-        
+
+        const launchBothBtn = document.getElementById('launchBothBtn');
+        const toggleSetupBtn = document.getElementById('toggleSetupBtn');
+        const toggleSetupLabel = document.getElementById('toggleSetupLabel');
+        const toggleSetupChevron = document.getElementById('toggleSetupChevron');
+        const displaySetupPanel = document.getElementById('displaySetupPanel');
+        const projectorMsg = document.getElementById('projectorMsg');
+
+        const studioModeBanner = document.getElementById('studioModeBanner');
+        const enableStudioModeBtn = document.getElementById('enableStudioModeBtn');
         const studioModeToggle = document.getElementById('studioModeToggle');
-        const transitionBtn = document.getElementById('transitionBtn');
-        const transitionContainer = document.getElementById('transitionContainer');
         const studioModeHelp = document.getElementById('studioModeHelp');
 
-        const audienceMonitorSelect = document.getElementById('audienceMonitorSelect');
-        const audienceMixTypeSelect = document.getElementById('audienceMixTypeSelect');
+        const screenStatusGrid = document.getElementById('screenStatusGrid');
+        const bohStatusCard = document.getElementById('bohStatusCard');
+        const audienceStatusCard = document.getElementById('audienceStatusCard');
+        const bohStatusTitle = document.getElementById('bohStatusTitle');
+        const audienceStatusTitle = document.getElementById('audienceStatusTitle');
+        const bohMonitorBadge = document.getElementById('bohMonitorBadge');
+        const audienceMonitorBadge = document.getElementById('audienceMonitorBadge');
+        const bohLockPill = document.getElementById('bohLockPill');
+        const bohCurrentScene = document.getElementById('bohCurrentScene');
+        const audienceCurrentScene = document.getElementById('audienceCurrentScene');
+        const resetBohBtn = document.getElementById('resetBohBtn');
+        const openBohPickerBtn = document.getElementById('openBohPickerBtn');
+
+        const audienceGridHeading = document.getElementById('audienceGridHeading');
+        const audienceGridTitleText = document.getElementById('audienceGridTitleText');
+        const activeSceneLabel = document.getElementById('activeSceneLabel');
+        const sceneContainer = document.getElementById('sceneContainer');
+
+        const monitorMapContainer = document.getElementById('monitorMapContainer');
+        const refreshMonitorsBtn = document.getElementById('refreshMonitorsBtn');
+        const swapMonitorsBtn = document.getElementById('swapMonitorsBtn');
+        const swapCardSidesBtn = document.getElementById('swapCardSidesBtn');
+
+        const bohSetupCard = document.getElementById('bohSetupCard');
+        const audienceSetupCard = document.getElementById('audienceSetupCard');
+        const bohLabelInput = document.getElementById('bohLabelInput');
         const bohMonitorSelect = document.getElementById('bohMonitorSelect');
         const bohMixTypeSelect = document.getElementById('bohMixTypeSelect');
-        const audienceHeaderTitle = document.getElementById('audienceHeaderTitle');
-        const bohHeaderTitle = document.getElementById('bohHeaderTitle');
+        const bohDefaultSceneSelect = document.getElementById('bohDefaultSceneSelect');
+        const bohLockToggle = document.getElementById('bohLockToggle');
+        const launchBohBtn = document.getElementById('launchBohBtn');
+
+        const audienceLabelInput = document.getElementById('audienceLabelInput');
+        const audienceMonitorSelect = document.getElementById('audienceMonitorSelect');
+        const audienceMixTypeSelect = document.getElementById('audienceMixTypeSelect');
+        const launchAudienceBtn = document.getElementById('launchAudienceBtn');
+
+        const bohPickerModal = document.getElementById('bohPickerModal');
+        const bohPickerDialog = document.getElementById('bohPickerDialog');
+        const bohPickerTitle = document.getElementById('bohPickerTitle');
+        const closeBohPickerBtn = document.getElementById('closeBohPickerBtn');
+        const bohPickerResetBtn = document.getElementById('bohPickerResetBtn');
+        const bohPickerResetLabel = document.getElementById('bohPickerResetLabel');
+        const bohPickerList = document.getElementById('bohPickerList');
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function sceneExists(sceneName) {
+            if (!sceneName) return false;
+            return currentScenes.some(scene => {
+                const name = typeof scene === 'string' ? scene : scene.sceneName;
+                return name === sceneName;
+            });
+        }
+
+        function setSetupOpen(open) {
+            if (open) {
+                displaySetupPanel.classList.remove('hidden');
+                toggleSetupChevron.classList.add('rotate-180');
+            } else {
+                displaySetupPanel.classList.add('hidden');
+                toggleSetupChevron.classList.remove('rotate-180');
+            }
+        }
+
+        function getMonitorPositionLabels(monitors) {
+            const labels = {};
+            if (!Array.isArray(monitors) || monitors.length === 0) return labels;
+            if (monitors.length === 1) {
+                labels[String(monitors[0].monitorIndex)] = 'Primary';
+                return labels;
+            }
+
+            const withCoords = monitors.filter(m =>
+                typeof m.monitorPositionX === 'number' &&
+                typeof m.monitorPositionY === 'number' &&
+                typeof m.monitorWidth === 'number' &&
+                typeof m.monitorHeight === 'number'
+            );
+
+            if (withCoords.length !== monitors.length) {
+                monitors.forEach(m => {
+                    labels[String(m.monitorIndex)] = m.monitorIndex === 0 ? 'Primary' : `Display ${m.monitorIndex}`;
+                });
+                return labels;
+            }
+
+            const centers = monitors.map(m => ({
+                index: String(m.monitorIndex),
+                cx: m.monitorPositionX + m.monitorWidth / 2,
+                cy: m.monitorPositionY + m.monitorHeight / 2,
+                isOrigin: m.monitorPositionX === 0 && m.monitorPositionY === 0
+            }));
+
+            const minCx = Math.min(...centers.map(c => c.cx));
+            const maxCx = Math.max(...centers.map(c => c.cx));
+            const minCy = Math.min(...centers.map(c => c.cy));
+            const maxCy = Math.max(...centers.map(c => c.cy));
+            const avgCx = centers.reduce((acc, c) => acc + c.cx, 0) / centers.length;
+            const avgCy = centers.reduce((acc, c) => acc + c.cy, 0) / centers.length;
+
+            const spanX = maxCx - minCx;
+            const spanY = maxCy - minCy;
+            const useV = spanY > 100 && spanY >= spanX * 0.35;
+            const useH = spanX > 100 && spanX >= spanY * 0.35;
+
+            centers.forEach(c => {
+                const parts = [];
+                if (useV) {
+                    if (c.cy < avgCy - spanY * 0.15) parts.push('Top');
+                    else if (c.cy > avgCy + spanY * 0.15) parts.push('Bottom');
+                }
+                if (useH) {
+                    if (c.cx < avgCx - spanX * 0.15) parts.push('Left');
+                    else if (c.cx > avgCx + spanX * 0.15) parts.push('Right');
+                }
+                if (parts.length === 0) {
+                    parts.push(c.isOrigin ? 'Primary' : 'Center');
+                }
+                labels[c.index] = parts.join('-');
+            });
+
+            return labels;
+        }
+
+        function formatMonitorBadge(monitorVal) {
+            if (monitorVal === '-1' || monitorVal === '' || monitorVal === null || monitorVal === undefined) {
+                return 'Windowed Projector';
+            }
+            const key = String(monitorVal);
+            const pos = monitorPositionLabels[key];
+            const mon = availableMonitors.find(m => String(m.monitorIndex) === key);
+            const res = mon && mon.monitorWidth && mon.monitorHeight ? `${mon.monitorWidth}x${mon.monitorHeight}` : '';
+            const parts = [`Monitor ${key}`];
+            if (pos) parts.push(pos);
+            if (res) parts.push(res);
+            return parts.join(' · ');
+        }
 
         function updateDisplayLabels() {
-            const audLabel = audienceLabelInput ? audienceLabelInput.value.trim() : '';
-            const bohLabel = bohLabelInput ? bohLabelInput.value.trim() : '';
+            const audLabel = audienceLabelInput.value.trim();
+            const bohLabel = bohLabelInput.value.trim();
 
-            if (audienceHeaderTitle) {
-                audienceHeaderTitle.textContent = audLabel ? `Audience Display (${audLabel})` : 'Audience Display';
-            }
-            if (bohHeaderTitle) {
-                bohHeaderTitle.textContent = bohLabel ? `Back of House Display (${bohLabel})` : 'Back of House Display';
-            }
-            if (launchAudienceBtn) {
-                launchAudienceBtn.textContent = audLabel ? `Launch ${audLabel} Fullscreen` : 'Launch Audience Fullscreen';
-            }
-            if (launchBohBtn) {
-                launchBohBtn.textContent = bohLabel ? `Launch ${bohLabel} Fullscreen` : 'Launch Back of House Fullscreen';
+            bohStatusTitle.textContent = bohLabel || 'Back of House';
+            audienceStatusTitle.textContent = audLabel || 'Audience';
+            audienceGridTitleText.textContent = audLabel ? `${audLabel}` : 'Audience Display';
+            bohPickerTitle.textContent = bohLabel ? `Change ${bohLabel}` : 'Change Back of House Display';
+
+            launchBohBtn.textContent = bohLabel ? `Launch ${bohLabel}` : 'Launch Back of House';
+            launchAudienceBtn.textContent = audLabel ? `Launch ${audLabel}` : 'Launch Audience';
+
+            bohMonitorBadge.textContent = formatMonitorBadge(bohMonitorSelect.value);
+            audienceMonitorBadge.textContent = formatMonitorBadge(audienceMonitorSelect.value);
+        }
+
+        function applyCardOrder() {
+            if (swapCardOrder) {
+                audienceStatusCard.classList.remove('order-2');
+                audienceStatusCard.classList.add('order-1');
+                bohStatusCard.classList.remove('order-1');
+                bohStatusCard.classList.add('order-2');
+
+                audienceSetupCard.classList.remove('order-2');
+                audienceSetupCard.classList.add('order-1');
+                bohSetupCard.classList.remove('order-1');
+                bohSetupCard.classList.add('order-2');
+            } else {
+                bohStatusCard.classList.remove('order-2');
+                bohStatusCard.classList.add('order-1');
+                audienceStatusCard.classList.remove('order-1');
+                audienceStatusCard.classList.add('order-2');
+
+                bohSetupCard.classList.remove('order-2');
+                bohSetupCard.classList.add('order-1');
+                audienceSetupCard.classList.remove('order-1');
+                audienceSetupCard.classList.add('order-2');
             }
         }
 
-        // Load saved credentials & preferences on startup
-        window.addEventListener('DOMContentLoaded', () => {
-            const savedAddress = localStorage.getItem('obsAddress');
-            const savedPassword = localStorage.getItem('obsPassword');
-            if (savedAddress) {
-                obsAddressInput.value = savedAddress;
-                if (savedPassword) obsPasswordInput.value = savedPassword;
-                if (savedAddress !== '192.168.1.X:4455') {
-                    initiateConnection();
+        function updateStudioModeUI() {
+            studioModeToggle.checked = isStudioModeEnabled;
+            if (isStudioModeEnabled) {
+                studioModeBanner.classList.add('hidden');
+                studioModeHelp.textContent = 'Enabled: Audience and Back of House operate as independent outputs.';
+                studioModeHelp.className = 'text-xs text-emerald-400';
+            } else {
+                studioModeBanner.classList.remove('hidden');
+                studioModeHelp.textContent = 'Disabled: Enable so Back of House stays independent from Audience.';
+                studioModeHelp.className = 'text-xs text-amber-400';
+            }
+            renderStatusCards();
+        }
+
+        function renderStatusCards() {
+            applyCardOrder();
+
+            audienceCurrentScene.textContent = currentProgramScene || 'None';
+
+            if (!isStudioModeEnabled) {
+                bohCurrentScene.textContent = 'Dual-Screen Mode Off';
+                bohCurrentScene.className = 'text-sm font-semibold text-amber-300 break-words';
+            } else {
+                bohCurrentScene.textContent = currentPreviewScene || 'None';
+                bohCurrentScene.className = 'text-sm font-bold text-emerald-300 break-words';
+            }
+
+            const lockActive = bohAutoRestore && isStudioModeEnabled && Boolean(expectedBohScene) && sceneExists(expectedBohScene);
+            if (lockActive) {
+                bohLockPill.classList.remove('hidden');
+            } else {
+                bohLockPill.classList.add('hidden');
+            }
+
+            const hasValidDefault = Boolean(defaultBohScene) && sceneExists(defaultBohScene);
+            if (hasValidDefault && currentPreviewScene !== defaultBohScene) {
+                resetBohBtn.classList.remove('hidden');
+            } else {
+                resetBohBtn.classList.add('hidden');
+            }
+
+            if (hasValidDefault) {
+                bohPickerResetLabel.textContent = `Reset to Default: ${defaultBohScene}`;
+                bohPickerResetBtn.classList.remove('hidden');
+            } else {
+                bohPickerResetBtn.classList.add('hidden');
+            }
+        }
+
+        function renderMonitorMap() {
+            monitorMapContainer.innerHTML = '';
+
+            if (!Array.isArray(availableMonitors) || availableMonitors.length === 0) {
+                monitorMapContainer.innerHTML = '<p class="text-xs text-gray-400 text-center py-8">No monitors detected yet.</p>';
+                return;
+            }
+
+            const hasCoords = availableMonitors.every(m =>
+                typeof m.monitorPositionX === 'number' &&
+                typeof m.monitorPositionY === 'number' &&
+                typeof m.monitorWidth === 'number' &&
+                typeof m.monitorHeight === 'number' &&
+                m.monitorWidth > 0 &&
+                m.monitorHeight > 0
+            );
+
+            const bohMon = String(bohMonitorSelect.value);
+            const audMon = String(audienceMonitorSelect.value);
+
+            const buildMonitorBox = (mon) => {
+                const idxStr = String(mon.monitorIndex);
+                const isBoh = bohMon === idxStr;
+                const isAud = audMon === idxStr;
+                const posLabel = monitorPositionLabels[idxStr] || '';
+                const resLabel = mon.monitorWidth && mon.monitorHeight ? `${mon.monitorWidth}×${mon.monitorHeight}` : '';
+
+                let borderClass = 'border-gray-600 bg-gray-800/90';
+                let badgeHtml = '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-gray-700 text-gray-400">Unassigned</span>';
+
+                if (isBoh && isAud) {
+                    borderClass = 'border-amber-400 bg-amber-950/40';
+                    badgeHtml = '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">Both Displays!</span>';
+                } else if (isBoh) {
+                    borderClass = 'border-emerald-400 bg-emerald-950/35';
+                    badgeHtml = '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">Back of House</span>';
+                } else if (isAud) {
+                    borderClass = 'border-red-400 bg-red-950/35';
+                    badgeHtml = '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-400/40">Audience</span>';
                 }
+
+                const box = document.createElement('div');
+                box.className = `w-full h-full rounded-lg border-2 p-2.5 flex flex-col justify-between gap-2 transition-colors ${borderClass}`;
+                box.innerHTML = `
+                    <div class="flex items-start justify-between gap-1.5 flex-wrap">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-white leading-tight">
+                                Monitor ${escapeHtml(idxStr)}${posLabel ? ` · ${escapeHtml(posLabel)}` : ''}
+                            </div>
+                            ${resLabel ? `<div class="text-[10px] text-gray-400 font-mono">${escapeHtml(resLabel)}</div>` : ''}
+                        </div>
+                        ${badgeHtml}
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button type="button" data-assign-role="boh" data-monitor-index="${escapeHtml(idxStr)}"
+                            class="flex-1 text-[11px] font-bold py-1 px-1.5 rounded ${isBoh ? 'bg-emerald-600 text-white' : 'bg-gray-700 hover:bg-emerald-600/70 text-gray-200'} transition-colors">
+                            Set BOH
+                        </button>
+                        <button type="button" data-assign-role="aud" data-monitor-index="${escapeHtml(idxStr)}"
+                            class="flex-1 text-[11px] font-bold py-1 px-1.5 rounded ${isAud ? 'bg-red-600 text-white' : 'bg-gray-700 hover:bg-red-600/70 text-gray-200'} transition-colors">
+                            Set Aud
+                        </button>
+                    </div>
+                `;
+
+                box.querySelectorAll('button[data-assign-role]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const role = btn.getAttribute('data-assign-role');
+                        const targetIdx = btn.getAttribute('data-monitor-index');
+                        if (role === 'boh') {
+                            bohMonitorSelect.value = targetIdx;
+                            localStorage.setItem('bohMonitor', targetIdx);
+                        } else {
+                            audienceMonitorSelect.value = targetIdx;
+                            localStorage.setItem('audienceMonitor', targetIdx);
+                        }
+                        updateDisplayLabels();
+                        renderMonitorMap();
+                    });
+                });
+
+                return box;
+            };
+
+            if (!hasCoords) {
+                const fallbackGrid = document.createElement('div');
+                fallbackGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+                availableMonitors.forEach(mon => {
+                    const cell = document.createElement('div');
+                    cell.className = 'min-h-[100px]';
+                    cell.appendChild(buildMonitorBox(mon));
+                    fallbackGrid.appendChild(cell);
+                });
+                monitorMapContainer.appendChild(fallbackGrid);
+                return;
             }
 
-            // Load saved monitor selections, mix types & custom labels if available
-            const savedAudienceMon = localStorage.getItem('audienceMonitor');
-            const savedAudienceMix = localStorage.getItem('audienceMixType');
-            const savedBohMon = localStorage.getItem('bohMonitor');
-            const savedBohMix = localStorage.getItem('bohMixType');
-            const savedAudienceLabel = localStorage.getItem('audienceLabel');
-            const savedBohLabel = localStorage.getItem('bohLabel');
+            const minX = Math.min(...availableMonitors.map(m => m.monitorPositionX));
+            const minY = Math.min(...availableMonitors.map(m => m.monitorPositionY));
+            const maxX = Math.max(...availableMonitors.map(m => m.monitorPositionX + m.monitorWidth));
+            const maxY = Math.max(...availableMonitors.map(m => m.monitorPositionY + m.monitorHeight));
+            const totalW = maxX - minX;
+            const totalH = maxY - minY;
 
-            if (savedAudienceMon !== null) audienceMonitorSelect.value = savedAudienceMon;
-            if (savedAudienceMix !== null && audienceMixTypeSelect) audienceMixTypeSelect.value = savedAudienceMix;
-            if (savedBohMon !== null) bohMonitorSelect.value = savedBohMon;
-            if (savedBohMix !== null) bohMixTypeSelect.value = savedBohMix;
-            if (savedAudienceLabel !== null && audienceLabelInput) audienceLabelInput.value = savedAudienceLabel;
-            if (savedBohLabel !== null && bohLabelInput) bohLabelInput.value = savedBohLabel;
+            const canvas = document.createElement('div');
+            canvas.className = 'relative w-full mx-auto';
+            const aspectRatio = totalW > 0 ? totalH / totalW : 0.5;
+            const containerHeight = Math.max(150, Math.min(270, Math.round(320 * aspectRatio)));
+            canvas.style.height = `${containerHeight}px`;
 
-            updateDisplayLabels();
-        });
-
-        // Save monitor preferences on change
-        audienceMonitorSelect.addEventListener('change', () => localStorage.setItem('audienceMonitor', audienceMonitorSelect.value));
-        if (audienceMixTypeSelect) audienceMixTypeSelect.addEventListener('change', () => localStorage.setItem('audienceMixType', audienceMixTypeSelect.value));
-        bohMonitorSelect.addEventListener('change', () => localStorage.setItem('bohMonitor', bohMonitorSelect.value));
-        bohMixTypeSelect.addEventListener('change', () => localStorage.setItem('bohMixType', bohMixTypeSelect.value));
-        if (audienceLabelInput) {
-            audienceLabelInput.addEventListener('input', () => {
-                localStorage.setItem('audienceLabel', audienceLabelInput.value);
-                updateDisplayLabels();
+            availableMonitors.forEach(mon => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'absolute p-1';
+                wrapper.style.left = `${((mon.monitorPositionX - minX) / totalW) * 100}%`;
+                wrapper.style.top = `${((mon.monitorPositionY - minY) / totalH) * 100}%`;
+                wrapper.style.width = `${(mon.monitorWidth / totalW) * 100}%`;
+                wrapper.style.height = `${(mon.monitorHeight / totalH) * 100}%`;
+                wrapper.appendChild(buildMonitorBox(mon));
+                canvas.appendChild(wrapper);
             });
-        }
-        if (bohLabelInput) {
-            bohLabelInput.addEventListener('input', () => {
-                localStorage.setItem('bohLabel', bohLabelInput.value);
-                updateDisplayLabels();
-            });
+
+            monitorMapContainer.appendChild(canvas);
         }
 
-        // Helper to update status badge & connection state
+        function renderScenes() {
+            sceneContainer.innerHTML = '';
+
+            activeSceneLabel.textContent = currentProgramScene
+                ? `Showing: ${currentProgramScene}`
+                : 'Select a scene';
+
+            const sceneList = [...currentScenes].reverse();
+
+            sceneList.forEach(scene => {
+                const sName = typeof scene === 'string' ? scene : scene.sceneName;
+                const isProgram = sName === currentProgramScene;
+                const isPreview = sName === currentPreviewScene && isStudioModeEnabled;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                const baseStyle = 'relative p-5 rounded-xl transition-all border-2 flex flex-col justify-between min-h-[112px] shadow-lg text-left cursor-pointer active:scale-[0.98] ';
+                let stateStyle = '';
+                let badgesHTML = '';
+
+                if (isProgram) {
+                    stateStyle = 'bg-gradient-to-br from-red-600 to-red-700 border-red-400 text-white shadow-xl shadow-red-950/60 ring-4 ring-red-500/35';
+                    badgesHTML = `<span class="bg-red-950/90 text-red-100 text-[11px] font-black uppercase px-2.5 py-1 rounded border border-red-300/80 flex items-center gap-1.5 shadow-sm shrink-0">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-red-300"></span>
+                        </span>
+                        ON AUDIENCE
+                    </span>`;
+                } else {
+                    stateStyle = 'bg-gray-800 border-gray-700 text-gray-100 hover:bg-gray-700 hover:border-gray-500 hover:text-white';
+                }
+
+                const bohPillHTML = isPreview
+                    ? `<span class="bg-emerald-950/90 text-emerald-200 text-[11px] font-bold px-2 py-0.5 rounded border border-emerald-400/50 shrink-0">On Back of House</span>`
+                    : '';
+
+                btn.className = baseStyle + stateStyle;
+                btn.innerHTML = `
+                    <div class="w-full flex justify-between items-start gap-2">
+                        <span class="break-words font-extrabold text-lg tracking-wide">${escapeHtml(sName)}</span>
+                        <div class="flex flex-col items-end gap-1 shrink-0">
+                            ${badgesHTML}
+                            ${bohPillHTML}
+                        </div>
+                    </div>
+                    <div class="text-xs ${isProgram ? 'text-red-100 font-semibold' : 'text-gray-400'} mt-3">
+                        ${isProgram ? 'Currently showing on Audience screen' : 'Tap to show on Audience'}
+                    </div>
+                `;
+
+                btn.addEventListener('click', () => {
+                    currentProgramScene = sName;
+                    renderStatusCards();
+                    renderScenes();
+                    setProgramScene(sName);
+                });
+
+                sceneContainer.appendChild(btn);
+            });
+
+            renderBohPickerList();
+        }
+
+        function renderBohPickerList() {
+            bohPickerList.innerHTML = '';
+            const sceneList = [...currentScenes].reverse();
+
+            sceneList.forEach(scene => {
+                const sName = typeof scene === 'string' ? scene : scene.sceneName;
+                const isActiveBoh = isStudioModeEnabled && sName === currentPreviewScene;
+                const isAudience = sName === currentProgramScene;
+
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = `p-3.5 rounded-xl border text-left transition-colors flex items-center justify-between gap-2 ${
+                    isActiveBoh
+                        ? 'bg-emerald-700/40 border-emerald-400 text-white font-bold'
+                        : 'bg-gray-700/60 hover:bg-gray-700 border-gray-600 text-gray-100 font-semibold'
+                }`;
+
+                const tags = [];
+                if (isActiveBoh) {
+                    tags.push('<span class="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-emerald-500/30 text-emerald-200 border border-emerald-400/40">Active</span>');
+                }
+                if (isAudience) {
+                    tags.push('<span class="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-red-500/20 text-red-200 border border-red-400/40">Audience</span>');
+                }
+
+                item.innerHTML = `
+                    <span class="break-words text-sm">${escapeHtml(sName)}</span>
+                    <div class="flex gap-1 shrink-0">${tags.join('')}</div>
+                `;
+
+                item.addEventListener('click', async () => {
+                    expectedBohScene = sName;
+                    closeBohPicker();
+                    await ensureStudioMode();
+                    currentPreviewScene = sName;
+                    renderStatusCards();
+                    renderScenes();
+                    await setPreviewScene(sName);
+                    showProjectorStatus(`✓ Back of House switched to "${sName}"`);
+                });
+
+                bohPickerList.appendChild(item);
+            });
+        }
+
+        function openBohPicker() {
+            renderStatusCards();
+            renderBohPickerList();
+            bohPickerModal.classList.remove('hidden');
+        }
+
+        function closeBohPicker() {
+            bohPickerModal.classList.add('hidden');
+        }
+
+        function populateDefaultBohSelect() {
+            bohDefaultSceneSelect.innerHTML = '<option value="">Keep current scene</option>';
+            const sceneList = [...currentScenes].reverse();
+            sceneList.forEach(scene => {
+                const sName = typeof scene === 'string' ? scene : scene.sceneName;
+                bohDefaultSceneSelect.appendChild(new Option(sName, sName));
+            });
+
+            const savedDefault = localStorage.getItem('defaultBohScene');
+            if (savedDefault && sceneExists(savedDefault)) {
+                defaultBohScene = savedDefault;
+                bohDefaultSceneSelect.value = savedDefault;
+            } else if (savedDefault) {
+                defaultBohScene = '';
+                bohDefaultSceneSelect.value = '';
+            }
+        }
+
         function setStatus(status) {
             statusBadge.className = 'px-3 py-1 rounded-full text-sm font-semibold border transition-colors';
             if (status === 'connected') {
@@ -350,163 +920,41 @@
             }
         }
 
-        // Render Studio Mode UI state
-        function updateStudioModeUI() {
-            studioModeToggle.checked = isStudioModeEnabled;
-            if (isStudioModeEnabled) {
-                transitionContainer.classList.remove('hidden');
-                studioModeHelp.textContent = 'Active: Preview staged on BOH screen, Program live on Audience screen';
-                studioModeHelp.className = 'text-xs text-emerald-400 font-medium';
-            } else {
-                transitionContainer.classList.add('hidden');
-                studioModeHelp.textContent = 'Disabled: Tapping a scene puts it directly Live on Audience display';
-                studioModeHelp.className = 'text-xs text-gray-400';
+        async function ensureStudioMode() {
+            if (isStudioModeEnabled) return true;
+            try {
+                await obs.call('SetStudioModeEnabled', { studioModeEnabled: true });
+                isStudioModeEnabled = true;
+                await delay(200);
+                try {
+                    const currentPrev = await obs.call('GetCurrentPreviewScene');
+                    currentPreviewScene = currentPrev.currentPreviewSceneName || currentPrev.sceneName || currentPreviewScene;
+                } catch (e) {
+                    console.warn('Could not refresh preview scene after enabling Studio Mode', e);
+                }
+                updateStudioModeUI();
+                renderScenes();
+                return true;
+            } catch (err) {
+                console.error('Failed to enable Studio Mode', err);
+                showProjectorStatus('Could not enable OBS Dual-Screen (Studio) Mode: ' + (err.message || 'OBS Error'), true);
+                return false;
             }
         }
 
-        // Render scene buttons with unmistakable high-contrast active state styling
-        function renderScenes() {
-            sceneContainer.innerHTML = '';
-            
-            if (activeSceneLabel) {
-                if (isStudioModeEnabled) {
-                    activeSceneLabel.textContent = `Live: ${currentProgramScene || 'None'} | Preview: ${currentPreviewScene || 'None'}`;
-                } else {
-                    activeSceneLabel.textContent = `Live Output: ${currentProgramScene || 'None'}`;
-                }
-            }
-
-            // Iterate over scenes (reverse order matches OBS default scene list hierarchy)
-            const sceneList = [...currentScenes].reverse();
-            
-            sceneList.forEach(scene => {
-                const sName = typeof scene === 'string' ? scene : scene.sceneName;
-                const isProgram = sName === currentProgramScene;
-                const isPreview = sName === currentPreviewScene && isStudioModeEnabled;
-                
-                const btn = document.createElement('div');
-                
-                let baseStyle = "relative p-5 rounded-xl transition-all border-2 flex flex-col justify-between min-h-[120px] shadow-lg text-left ";
-                let stateStyle = "";
-                let badgesHTML = "";
-
-                if (isProgram && isPreview) {
-                    // Both Program and Preview
-                    stateStyle = "bg-gradient-to-br from-red-700 via-purple-800 to-emerald-700 border-yellow-400 text-white shadow-xl ring-4 ring-yellow-500/40";
-                    badgesHTML = `<div class="flex gap-1.5">
-                        <span class="bg-red-950/90 text-red-100 text-xs font-black uppercase px-2 py-0.5 rounded border border-red-300 flex items-center gap-1">LIVE</span>
-                        <span class="bg-emerald-950/90 text-emerald-100 text-xs font-black uppercase px-2 py-0.5 rounded border border-emerald-300">PREVIEW</span>
-                    </div>`;
-                } else if (isProgram) {
-                    // LIVE / PROGRAM Scene: Bright Red Glow & Border with LIVE badge
-                    stateStyle = "bg-gradient-to-br from-red-600 to-red-700 border-red-400 text-white shadow-xl shadow-red-950/60 ring-4 ring-red-500/40 transform scale-[1.01]";
-                    badgesHTML = `<span class="bg-red-950/90 text-red-100 text-xs font-black uppercase px-2.5 py-1 rounded border border-red-300/80 flex items-center gap-1.5 shadow-sm">
-                        <span class="relative flex h-2 w-2">
-                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                          <span class="relative inline-flex rounded-full h-2 w-2 bg-red-300"></span>
-                        </span>
-                        LIVE
-                    </span>`;
-                } else if (isPreview) {
-                    // PREVIEW Scene (in Studio Mode): Emerald Green styling
-                    stateStyle = "bg-gradient-to-br from-emerald-600 to-emerald-700 border-emerald-400 text-white shadow-xl shadow-emerald-950/60 ring-4 ring-emerald-500/40 transform scale-[1.01]";
-                    badgesHTML = `<span class="bg-emerald-950/90 text-emerald-100 text-xs font-bold uppercase px-2.5 py-1 rounded border border-emerald-300/80 shadow-sm">
-                        PREVIEW
-                    </span>`;
-                } else {
-                    // Inactive Scene: Dark Gray with crisp border
-                    stateStyle = "bg-gray-800 border-gray-700 text-gray-200 hover:bg-gray-750 hover:border-gray-500 hover:text-white";
-                }
-
-                btn.className = baseStyle + stateStyle;
-                
-                let actionsHTML = "";
-                if (isStudioModeEnabled) {
-                    actionsHTML = `
-                        <div class="mt-4 pt-3 border-t border-white/10 flex gap-2 w-full">
-                            <button class="stage-btn flex-1 bg-emerald-600/80 hover:bg-emerald-500 text-white text-xs font-bold py-1.5 px-2 rounded border border-emerald-400/40 transition-colors text-center">
-                                Stage Preview
-                            </button>
-                            <button class="live-btn flex-1 bg-red-600/80 hover:bg-red-500 text-white text-xs font-bold py-1.5 px-2 rounded border border-red-400/40 transition-colors text-center">
-                                Go Live
-                            </button>
-                        </div>
-                    `;
-                }
-
-                btn.innerHTML = `
-                    <div class="w-full flex justify-between items-start gap-2">
-                        <span class="break-words font-extrabold text-lg tracking-wide">${escapeHtml(sName)}</span>
-                        ${badgesHTML}
-                    </div>
-                    <div class="text-xs ${isProgram ? 'text-red-100 font-semibold' : 'text-gray-400'} mt-2">
-                        ${isProgram ? 'Showing on Audience output' : (isPreview ? 'Staged on Back of House output' : 'Tap card to select')}
-                    </div>
-                    ${actionsHTML}
-                `;
-
-                // Setup Click Handlers
-                if (isStudioModeEnabled) {
-                    const stageBtn = btn.querySelector('.stage-btn');
-                    const liveBtn = btn.querySelector('.live-btn');
-                    
-                    if (stageBtn) {
-                        stageBtn.onclick = (e) => {
-                            e.stopPropagation();
-                            currentPreviewScene = sName;
-                            renderScenes();
-                            setPreviewScene(sName);
-                        };
-                    }
-                    if (liveBtn) {
-                        liveBtn.onclick = (e) => {
-                            e.stopPropagation();
-                            currentProgramScene = sName;
-                            renderScenes();
-                            setProgramScene(sName);
-                        };
-                    }
-                    // Default card click stages to preview in Studio Mode
-                    btn.onclick = () => {
-                        currentPreviewScene = sName;
-                        renderScenes();
-                        setPreviewScene(sName);
-                    };
-                } else {
-                    // Single Mode: Card click switches program directly
-                    btn.onclick = () => {
-                        currentProgramScene = sName;
-                        renderScenes();
-                        setProgramScene(sName);
-                    };
-                }
-
-                sceneContainer.appendChild(btn);
-            });
-        }
-
-        // Simple HTML escaping helper
-        function escapeHtml(str) {
-            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        }
-
-        // Fetch initial state & scene list from OBS
         async function loadInitialState() {
             if (!isConnected) return;
             try {
-                // Fetch Studio Mode status
                 try {
                     const studioRes = await obs.call('GetStudioModeEnabled');
-                    isStudioModeEnabled = studioRes.studioModeEnabled || false;
-                    updateStudioModeUI();
+                    isStudioModeEnabled = Boolean(studioRes.studioModeEnabled);
                 } catch (e) {
-                    console.warn("Could not fetch Studio Mode status", e);
+                    console.warn('Could not fetch Studio Mode status', e);
                 }
 
-                // Fetch scene list
                 const sceneListRes = await obs.call('GetSceneList');
                 currentScenes = sceneListRes.scenes || [];
-                
+
                 let progName = sceneListRes.currentProgramSceneName;
                 let prevName = sceneListRes.currentPreviewSceneName;
 
@@ -515,7 +963,7 @@
                         const currentProg = await obs.call('GetCurrentProgramScene');
                         progName = currentProg.currentProgramSceneName || currentProg.sceneName;
                     } catch (e) {
-                        console.warn("Could not fetch current program scene directly", e);
+                        console.warn('Could not fetch current program scene directly', e);
                     }
                 }
 
@@ -524,121 +972,116 @@
                         const currentPrev = await obs.call('GetCurrentPreviewScene');
                         prevName = currentPrev.currentPreviewSceneName || currentPrev.sceneName;
                     } catch (e) {
-                        console.warn("Could not fetch current preview scene directly", e);
+                        console.warn('Could not fetch current preview scene directly', e);
                     }
                 }
 
                 if (progName) currentProgramScene = progName;
                 if (prevName) currentPreviewScene = prevName;
 
+                populateDefaultBohSelect();
+                if (defaultBohScene && sceneExists(defaultBohScene)) {
+                    expectedBohScene = defaultBohScene;
+                } else if (!expectedBohScene && currentPreviewScene) {
+                    expectedBohScene = currentPreviewScene;
+                }
+
+                updateStudioModeUI();
+                renderStatusCards();
                 renderScenes();
             } catch (err) {
-                console.error("Failed to load initial scene state", err);
+                console.error('Failed to load initial scene state', err);
             }
         }
 
-        // Scene Switching Helpers
         async function setProgramScene(sceneName) {
             try {
-                await obs.call('SetCurrentProgramScene', { sceneName: sceneName });
+                await obs.call('SetCurrentProgramScene', { sceneName });
             } catch (err) {
-                console.error("Failed to set program scene in OBS", err);
+                console.error('Failed to set program scene in OBS', err);
                 loadInitialState();
             }
         }
 
         async function setPreviewScene(sceneName) {
             try {
-                await obs.call('SetCurrentPreviewScene', { sceneName: sceneName });
+                await obs.call('SetCurrentPreviewScene', { sceneName });
             } catch (err) {
-                console.error("Failed to set preview scene in OBS", err);
+                console.error('Failed to set preview scene in OBS', err);
                 loadInitialState();
             }
         }
 
-        // Studio Mode Toggle Handler
-        studioModeToggle.addEventListener('change', async () => {
-            const targetState = studioModeToggle.checked;
-            try {
-                await obs.call('SetStudioModeEnabled', { studioModeEnabled: targetState });
-                isStudioModeEnabled = targetState;
-                updateStudioModeUI();
-                renderScenes();
-            } catch (err) {
-                console.error("Failed to toggle Studio Mode", err);
-                studioModeToggle.checked = isStudioModeEnabled;
-            }
-        });
+        function applySavedOrDefaultMonitor(selectEl, storageKey, fallbackValue) {
+            const saved = localStorage.getItem(storageKey);
+            const hasOption = (val) => val !== null && Array.from(selectEl.options).some(opt => opt.value === String(val));
 
-        // Trigger Studio Mode Transition (Cut / Fade)
-        transitionBtn.addEventListener('click', async () => {
-            try {
-                await obs.call('TriggerStudioModeTransition');
-            } catch (err) {
-                console.error("Failed to trigger Studio Mode transition", err);
-            }
-        });
-
-        // Fetch available monitors & populate options
-        async function loadMonitors() {
-            audienceMonitorSelect.innerHTML = '<option value="-1">Windowed Projector (Window)</option>';
-            bohMonitorSelect.innerHTML = '<option value="-1">Windowed Projector (Window)</option>';
-            
-            try {
-                const { monitors } = await obs.call('GetMonitorList');
-                if (Array.isArray(monitors) && monitors.length > 0) {
-                    monitors.forEach(monitor => {
-                        const displayName = monitor.monitorName || `${monitor.monitorWidth}x${monitor.monitorHeight}`;
-                        const optText = `Monitor ${monitor.monitorIndex} (${displayName})`;
-                        
-                        audienceMonitorSelect.appendChild(new Option(optText, monitor.monitorIndex));
-                        bohMonitorSelect.appendChild(new Option(optText, monitor.monitorIndex));
-                    });
-
-                    // Set intelligent default monitor indices if user hasn't saved custom preferences
-                    if (!localStorage.getItem('audienceMonitor') && monitors.length > 0) {
-                        audienceMonitorSelect.value = monitors[0].monitorIndex;
-                    }
-                    if (!localStorage.getItem('bohMonitor') && monitors.length > 1) {
-                        bohMonitorSelect.value = monitors[1].monitorIndex;
-                    } else if (!localStorage.getItem('bohMonitor') && monitors.length === 1) {
-                        bohMonitorSelect.value = monitors[0].monitorIndex;
-                    }
-                } else {
-                    // Standard display fallbacks
-                    audienceMonitorSelect.appendChild(new Option("Monitor 0 (Fullscreen)", "0"));
-                    audienceMonitorSelect.appendChild(new Option("Monitor 1 (Fullscreen)", "1"));
-                    bohMonitorSelect.appendChild(new Option("Monitor 0 (Fullscreen)", "0"));
-                    bohMonitorSelect.appendChild(new Option("Monitor 1 (Fullscreen)", "1"));
-                    if (!localStorage.getItem('audienceMonitor')) audienceMonitorSelect.value = "0";
-                    if (!localStorage.getItem('bohMonitor')) bohMonitorSelect.value = "1";
-                }
-            } catch (err) {
-                console.warn("GetMonitorList failed, loading default monitor options", err);
-                audienceMonitorSelect.appendChild(new Option("Monitor 0 (Fullscreen)", "0"));
-                audienceMonitorSelect.appendChild(new Option("Monitor 1 (Fullscreen)", "1"));
-                bohMonitorSelect.appendChild(new Option("Monitor 0 (Fullscreen)", "0"));
-                bohMonitorSelect.appendChild(new Option("Monitor 1 (Fullscreen)", "1"));
-                if (!localStorage.getItem('audienceMonitor')) audienceMonitorSelect.value = "0";
-                if (!localStorage.getItem('bohMonitor')) bohMonitorSelect.value = "1";
+            if (hasOption(saved)) {
+                selectEl.value = String(saved);
+            } else if (hasOption(fallbackValue)) {
+                selectEl.value = String(fallbackValue);
             }
         }
 
-        // Connect Button Logic
+        async function loadMonitors() {
+            audienceMonitorSelect.innerHTML = '<option value="-1">Windowed Projector (Window)</option>';
+            bohMonitorSelect.innerHTML = '<option value="-1">Windowed Projector (Window)</option>';
+
+            try {
+                const { monitors } = await obs.call('GetMonitorList');
+                if (Array.isArray(monitors) && monitors.length > 0) {
+                    availableMonitors = monitors;
+                } else {
+                    availableMonitors = [
+                        { monitorIndex: 0, monitorName: 'Display 0', monitorWidth: 1920, monitorHeight: 1080, monitorPositionX: 0, monitorPositionY: 0 },
+                        { monitorIndex: 1, monitorName: 'Display 1', monitorWidth: 1920, monitorHeight: 1080, monitorPositionX: 1920, monitorPositionY: 0 }
+                    ];
+                }
+            } catch (err) {
+                console.warn('GetMonitorList failed, loading default monitor options', err);
+                availableMonitors = [
+                    { monitorIndex: 0, monitorName: 'Display 0', monitorWidth: 1920, monitorHeight: 1080, monitorPositionX: 0, monitorPositionY: 0 },
+                    { monitorIndex: 1, monitorName: 'Display 1', monitorWidth: 1920, monitorHeight: 1080, monitorPositionX: 1920, monitorPositionY: 0 }
+                ];
+            }
+
+            monitorPositionLabels = getMonitorPositionLabels(availableMonitors);
+
+            availableMonitors.forEach(monitor => {
+                const idxStr = String(monitor.monitorIndex);
+                const posLabel = monitorPositionLabels[idxStr];
+                const rawName = monitor.monitorName || (monitor.monitorWidth && monitor.monitorHeight ? `${monitor.monitorWidth}x${monitor.monitorHeight}` : '');
+                const details = [posLabel, rawName].filter(Boolean).join(', ');
+                const optText = details ? `Monitor ${idxStr} (${details})` : `Monitor ${idxStr}`;
+
+                audienceMonitorSelect.appendChild(new Option(optText, idxStr));
+                bohMonitorSelect.appendChild(new Option(optText, idxStr));
+            });
+
+            const defaultBohIdx = availableMonitors.length > 0 ? availableMonitors[0].monitorIndex : 0;
+            const defaultAudIdx = availableMonitors.length > 1 ? availableMonitors[1].monitorIndex : defaultBohIdx;
+
+            applySavedOrDefaultMonitor(bohMonitorSelect, 'bohMonitor', defaultBohIdx);
+            applySavedOrDefaultMonitor(audienceMonitorSelect, 'audienceMonitor', defaultAudIdx);
+
+            renderMonitorMap();
+            updateDisplayLabels();
+        }
+
         function initiateConnection() {
             const address = obsAddressInput.value.trim();
             const password = obsPasswordInput.value;
-            
+
             localStorage.setItem('obsAddress', address);
             localStorage.setItem('obsPassword', password);
-            
+
             errorMsg.classList.add('hidden');
             setStatus('connecting');
             connectBtn.disabled = true;
             manualDisconnect = false;
 
             const wsAddress = address.startsWith('ws://') ? address : `ws://${address}`;
-            
+
             obs.connect(wsAddress, password, { rpcVersion: 1 }).then(() => {
                 setStatus('connected');
                 loadInitialState();
@@ -647,21 +1090,12 @@
             }).catch(error => {
                 console.error('Connection Error:', error);
                 setStatus('disconnected');
-                errorMsg.textContent = error.message || "Failed to connect to OBS. Verify IP address, port 4455, and password.";
+                errorMsg.textContent = error.message || 'Failed to connect to OBS. Verify IP address, port 4455, and password.';
                 errorMsg.classList.remove('hidden');
                 connectBtn.disabled = false;
             });
         }
 
-        connectBtn.addEventListener('click', initiateConnection);
-
-        // Disconnect Button Logic
-        disconnectBtn.addEventListener('click', () => {
-            manualDisconnect = true;
-            obs.disconnect();
-        });
-
-        // Projector Helper Function
         async function openProjector(videoMixType, monitorVal) {
             const monitorIndex = parseInt(monitorVal, 10);
             return obs.call('OpenVideoMixProjector', {
@@ -672,91 +1106,319 @@
 
         function showProjectorStatus(msg, isError = false) {
             projectorMsg.textContent = msg;
-            projectorMsg.className = `text-sm text-center font-semibold mt-4 p-2.5 rounded border ${
-                isError 
-                    ? 'text-red-400 bg-red-950/40 border-red-800/60' 
+            projectorMsg.className = `text-sm text-center font-semibold mt-3 p-2.5 rounded-lg border ${
+                isError
+                    ? 'text-red-400 bg-red-950/40 border-red-800/60'
                     : 'text-green-400 bg-green-950/40 border-green-800/60'
             }`;
             projectorMsg.classList.remove('hidden');
             setTimeout(() => projectorMsg.classList.add('hidden'), 5000);
         }
 
-        // Launch Audience Display
+        async function resetBohToDefault() {
+            if (!defaultBohScene || !sceneExists(defaultBohScene)) return;
+            expectedBohScene = defaultBohScene;
+            const ok = await ensureStudioMode();
+            if (!ok) return;
+            currentPreviewScene = defaultBohScene;
+            renderStatusCards();
+            renderScenes();
+            await setPreviewScene(defaultBohScene);
+            showProjectorStatus(`✓ Back of House reset to "${defaultBohScene}"`);
+        }
+
+        // Startup Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedAddress = localStorage.getItem('obsAddress');
+            const savedPassword = localStorage.getItem('obsPassword');
+            if (savedAddress) {
+                obsAddressInput.value = savedAddress;
+                if (savedPassword) obsPasswordInput.value = savedPassword;
+            }
+
+            const savedAudienceMix = localStorage.getItem('audienceMixType');
+            const savedBohMix = localStorage.getItem('bohMixType');
+            const savedAudienceLabel = localStorage.getItem('audienceLabel');
+            const savedBohLabel = localStorage.getItem('bohLabel');
+
+            if (savedAudienceMix !== null) audienceMixTypeSelect.value = savedAudienceMix;
+            if (savedBohMix !== null) bohMixTypeSelect.value = savedBohMix;
+            if (savedAudienceLabel !== null) audienceLabelInput.value = savedAudienceLabel;
+            if (savedBohLabel !== null) bohLabelInput.value = savedBohLabel;
+
+            bohLockToggle.checked = bohAutoRestore;
+
+            const hasConfiguredMonitors = localStorage.getItem('audienceMonitor') !== null && localStorage.getItem('bohMonitor') !== null;
+            setSetupOpen(!hasConfiguredMonitors);
+
+            applyCardOrder();
+            updateDisplayLabels();
+
+            if (savedAddress && savedAddress !== '192.168.1.X:4455') {
+                initiateConnection();
+            }
+        });
+
+        // Connection Events
+        connectBtn.addEventListener('click', initiateConnection);
+        obsAddressInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') initiateConnection();
+        });
+        obsPasswordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') initiateConnection();
+        });
+        disconnectBtn.addEventListener('click', () => {
+            manualDisconnect = true;
+            obs.disconnect();
+        });
+
+        // Setup Drawer & Layout Actions
+        toggleSetupBtn.addEventListener('click', () => {
+            const isHidden = displaySetupPanel.classList.contains('hidden');
+            setSetupOpen(isHidden);
+        });
+
+        refreshMonitorsBtn.addEventListener('click', () => {
+            if (isConnected) loadMonitors();
+        });
+
+        swapMonitorsBtn.addEventListener('click', () => {
+            const currentAud = audienceMonitorSelect.value;
+            const currentBoh = bohMonitorSelect.value;
+            audienceMonitorSelect.value = currentBoh;
+            bohMonitorSelect.value = currentAud;
+            localStorage.setItem('audienceMonitor', audienceMonitorSelect.value);
+            localStorage.setItem('bohMonitor', bohMonitorSelect.value);
+            updateDisplayLabels();
+            renderMonitorMap();
+        });
+
+        swapCardSidesBtn.addEventListener('click', () => {
+            swapCardOrder = !swapCardOrder;
+            localStorage.setItem('swapCardOrder', String(swapCardOrder));
+            applyCardOrder();
+        });
+
+        // Preference Listeners
+        audienceMonitorSelect.addEventListener('change', () => {
+            localStorage.setItem('audienceMonitor', audienceMonitorSelect.value);
+            updateDisplayLabels();
+            renderMonitorMap();
+        });
+        bohMonitorSelect.addEventListener('change', () => {
+            localStorage.setItem('bohMonitor', bohMonitorSelect.value);
+            updateDisplayLabels();
+            renderMonitorMap();
+        });
+        audienceMixTypeSelect.addEventListener('change', () => {
+            localStorage.setItem('audienceMixType', audienceMixTypeSelect.value);
+        });
+        bohMixTypeSelect.addEventListener('change', () => {
+            localStorage.setItem('bohMixType', bohMixTypeSelect.value);
+        });
+        audienceLabelInput.addEventListener('input', () => {
+            localStorage.setItem('audienceLabel', audienceLabelInput.value);
+            updateDisplayLabels();
+        });
+        bohLabelInput.addEventListener('input', () => {
+            localStorage.setItem('bohLabel', bohLabelInput.value);
+            updateDisplayLabels();
+        });
+        bohDefaultSceneSelect.addEventListener('change', () => {
+            defaultBohScene = bohDefaultSceneSelect.value;
+            localStorage.setItem('defaultBohScene', defaultBohScene);
+            expectedBohScene = defaultBohScene || currentPreviewScene;
+            renderStatusCards();
+        });
+        bohLockToggle.addEventListener('change', () => {
+            bohAutoRestore = bohLockToggle.checked;
+            localStorage.setItem('bohAutoRestore', String(bohAutoRestore));
+            if (bohAutoRestore && !expectedBohScene) {
+                expectedBohScene = defaultBohScene || currentPreviewScene;
+            }
+            renderStatusCards();
+        });
+
+        // Studio Mode Controls
+        enableStudioModeBtn.addEventListener('click', async () => {
+            const ok = await ensureStudioMode();
+            if (ok && defaultBohScene && sceneExists(defaultBohScene)) {
+                expectedBohScene = defaultBohScene;
+                currentPreviewScene = defaultBohScene;
+                renderStatusCards();
+                renderScenes();
+                await setPreviewScene(defaultBohScene);
+            }
+        });
+
+        studioModeToggle.addEventListener('change', async () => {
+            const targetState = studioModeToggle.checked;
+            try {
+                await obs.call('SetStudioModeEnabled', { studioModeEnabled: targetState });
+                isStudioModeEnabled = targetState;
+                if (isStudioModeEnabled) {
+                    try {
+                        const currentPrev = await obs.call('GetCurrentPreviewScene');
+                        currentPreviewScene = currentPrev.currentPreviewSceneName || currentPrev.sceneName || currentPreviewScene;
+                    } catch (e) {
+                        console.warn('Could not fetch preview scene after toggle', e);
+                    }
+                    if (defaultBohScene && sceneExists(defaultBohScene)) {
+                        expectedBohScene = defaultBohScene;
+                    }
+                }
+                updateStudioModeUI();
+                renderScenes();
+            } catch (err) {
+                console.error('Failed to toggle Studio Mode', err);
+                studioModeToggle.checked = isStudioModeEnabled;
+            }
+        });
+
+        // Back of House Picker & Reset
+        openBohPickerBtn.addEventListener('click', openBohPicker);
+        closeBohPickerBtn.addEventListener('click', closeBohPicker);
+        bohPickerModal.addEventListener('click', (e) => {
+            if (e.target === bohPickerModal) closeBohPicker();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !bohPickerModal.classList.contains('hidden')) {
+                closeBohPicker();
+            }
+        });
+        resetBohBtn.addEventListener('click', resetBohToDefault);
+        bohPickerResetBtn.addEventListener('click', async () => {
+            closeBohPicker();
+            await resetBohToDefault();
+        });
+
+        // Projector Launch Handlers
         launchAudienceBtn.addEventListener('click', async () => {
-            const mixType = audienceMixTypeSelect ? audienceMixTypeSelect.value : 'OBS_WEBSOCKET_VIDEO_MIX_TYPE_PROGRAM';
+            const mixType = audienceMixTypeSelect.value || 'OBS_WEBSOCKET_VIDEO_MIX_TYPE_PROGRAM';
             try {
+                if (mixType === 'OBS_WEBSOCKET_VIDEO_MIX_TYPE_PREVIEW' && !isStudioModeEnabled) {
+                    const ok = await ensureStudioMode();
+                    if (!ok) return;
+                }
                 await openProjector(mixType, audienceMonitorSelect.value);
-                showProjectorStatus(`✓ Audience Display launched on Monitor ${audienceMonitorSelect.value}!`);
+                showProjectorStatus(`✓ Audience Display launched (${formatMonitorBadge(audienceMonitorSelect.value)})`);
             } catch (err) {
-                showProjectorStatus("Failed to launch Audience Display: " + (err.message || "OBS Error"), true);
+                showProjectorStatus('Failed to launch Audience Display: ' + (err.message || 'OBS Error'), true);
             }
         });
 
-        // Launch Back of House Display
         launchBohBtn.addEventListener('click', async () => {
+            const mixType = bohMixTypeSelect.value || 'OBS_WEBSOCKET_VIDEO_MIX_TYPE_PREVIEW';
             try {
-                await openProjector(bohMixTypeSelect.value, bohMonitorSelect.value);
-                showProjectorStatus(`✓ Back of House Display launched on Monitor ${bohMonitorSelect.value}!`);
+                if (mixType === 'OBS_WEBSOCKET_VIDEO_MIX_TYPE_PREVIEW' && !isStudioModeEnabled) {
+                    const ok = await ensureStudioMode();
+                    if (!ok) return;
+                }
+                if (isStudioModeEnabled && defaultBohScene && sceneExists(defaultBohScene)) {
+                    expectedBohScene = defaultBohScene;
+                    currentPreviewScene = defaultBohScene;
+                    await setPreviewScene(defaultBohScene);
+                    renderStatusCards();
+                    renderScenes();
+                }
+                await openProjector(mixType, bohMonitorSelect.value);
+                showProjectorStatus(`✓ Back of House Display launched (${formatMonitorBadge(bohMonitorSelect.value)})`);
             } catch (err) {
-                showProjectorStatus("Failed to launch Back of House Display: " + (err.message || "OBS Error"), true);
+                showProjectorStatus('Failed to launch Back of House Display: ' + (err.message || 'OBS Error'), true);
             }
         });
 
-        // Launch Both Displays Simultaneously
         launchBothBtn.addEventListener('click', async () => {
-            const audMix = audienceMixTypeSelect ? audienceMixTypeSelect.value : 'OBS_WEBSOCKET_VIDEO_MIX_TYPE_PROGRAM';
+            const audMix = audienceMixTypeSelect.value || 'OBS_WEBSOCKET_VIDEO_MIX_TYPE_PROGRAM';
+            const bohMix = bohMixTypeSelect.value || 'OBS_WEBSOCKET_VIDEO_MIX_TYPE_PREVIEW';
             try {
+                if ((audMix === 'OBS_WEBSOCKET_VIDEO_MIX_TYPE_PREVIEW' || bohMix === 'OBS_WEBSOCKET_VIDEO_MIX_TYPE_PREVIEW') && !isStudioModeEnabled) {
+                    const ok = await ensureStudioMode();
+                    if (!ok) return;
+                }
+                if (isStudioModeEnabled && defaultBohScene && sceneExists(defaultBohScene)) {
+                    expectedBohScene = defaultBohScene;
+                    currentPreviewScene = defaultBohScene;
+                    await setPreviewScene(defaultBohScene);
+                    renderStatusCards();
+                    renderScenes();
+                }
                 await openProjector(audMix, audienceMonitorSelect.value);
-                await openProjector(bohMixTypeSelect.value, bohMonitorSelect.value);
-                showProjectorStatus(`✓ Both Displays launched successfully! (Audience: Mon ${audienceMonitorSelect.value}, BOH: Mon ${bohMonitorSelect.value})`);
+                await openProjector(bohMix, bohMonitorSelect.value);
+                showProjectorStatus(`✓ Both displays launched! (BOH: Mon ${bohMonitorSelect.value}, Audience: Mon ${audienceMonitorSelect.value})`);
             } catch (err) {
-                showProjectorStatus("Error launching dual displays: " + (err.message || "OBS Error"), true);
+                showProjectorStatus('Error launching dual displays: ' + (err.message || 'OBS Error'), true);
             }
         });
 
-        // OBS Event Listeners
+        // OBS WebSocket Event Listeners
         obs.on('ConnectionClosed', () => {
             setStatus('disconnected');
             if (!manualDisconnect && localStorage.getItem('obsAddress')) {
-                console.log("Connection lost. Retrying in 5 seconds...");
+                console.log('Connection lost. Retrying in 5 seconds...');
                 setTimeout(() => {
                     if (!isConnected) initiateConnection();
                 }, 5000);
             }
         });
 
-        // Handle Studio Mode toggled from OBS Studio host
-        obs.on('StudioModeStateChanged', (data) => {
+        obs.on('StudioModeStateChanged', async (data) => {
             if (data && typeof data.studioModeEnabled === 'boolean') {
                 isStudioModeEnabled = data.studioModeEnabled;
+                if (isStudioModeEnabled) {
+                    try {
+                        const currentPrev = await obs.call('GetCurrentPreviewScene');
+                        currentPreviewScene = currentPrev.currentPreviewSceneName || currentPrev.sceneName || currentPreviewScene;
+                    } catch (e) {
+                        console.warn('Could not fetch preview scene on StudioModeStateChanged', e);
+                    }
+                    if (defaultBohScene && sceneExists(defaultBohScene)) {
+                        expectedBohScene = defaultBohScene;
+                    }
+                }
                 updateStudioModeUI();
                 renderScenes();
             }
         });
 
-        // Handle live program scene changes from OBS
         obs.on('CurrentProgramSceneChanged', (data) => {
             if (data && (data.sceneName || data.currentProgramSceneName)) {
                 currentProgramScene = data.sceneName || data.currentProgramSceneName;
+                renderStatusCards();
                 renderScenes();
             } else if (isConnected) {
                 loadInitialState();
             }
         });
 
-        // Handle live preview scene changes from OBS (Studio mode)
         obs.on('CurrentPreviewSceneChanged', (data) => {
             if (data && (data.sceneName || data.currentPreviewSceneName)) {
-                currentPreviewScene = data.sceneName || data.currentPreviewSceneName;
+                const newScene = data.sceneName || data.currentPreviewSceneName;
+                currentPreviewScene = newScene;
+                renderStatusCards();
                 renderScenes();
+
+                if (
+                    bohAutoRestore &&
+                    isStudioModeEnabled &&
+                    expectedBohScene &&
+                    sceneExists(expectedBohScene) &&
+                    newScene !== expectedBohScene &&
+                    (Date.now() - lastAutoRestoreAt > 1500)
+                ) {
+                    lastAutoRestoreAt = Date.now();
+                    currentPreviewScene = expectedBohScene;
+                    renderStatusCards();
+                    renderScenes();
+                    setPreviewScene(expectedBohScene);
+                    showProjectorStatus(`Auto-restored Back of House to "${expectedBohScene}"`);
+                }
             }
         });
 
-        // Re-fetch scene list if scenes are added/removed/renamed in OBS
         obs.on('SceneListChanged', () => {
             if (isConnected) loadInitialState();
         });
-
     </script>
 </body>
 </html>
